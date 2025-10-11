@@ -44,8 +44,9 @@ fn main() -> Result<()> {
         .year
         .unwrap_or(now.year().try_into().expect("year should be u32"));
 
-    if month != 12 && (args.day.is_none() || args.year.is_none()) {
-        bail!("It's not December yet, please specify a year and day with -y and -d.");
+    let is_aoc_ongoing = month == 12 && day >= 1 && day <= 25;
+    if !is_aoc_ongoing && (args.day.is_none() || args.year.is_none()) {
+        bail!("Advent of Code hasn't started! Please specify the year (-y) and day (-d).");
     }
 
     let banner = ansi_term::Style::new()
