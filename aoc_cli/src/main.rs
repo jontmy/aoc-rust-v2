@@ -1,6 +1,7 @@
 use anyhow::{Result, bail};
 use chrono::{Datelike, Utc};
 use clap::Parser;
+use paste::paste;
 use utils::Solve;
 
 #[derive(Parser, Debug)]
@@ -14,6 +15,24 @@ struct Args {
     refetch: bool,
     #[arg(short = 'i', long = "input")]
     file_name: Option<String>,
+}
+
+macro_rules! solve {
+    ($args:expr, $year_expr:expr, $day_expr:expr; $( ($y:literal, $d:literal) ),* $(,)?) => {{
+        match ($year_expr, $day_expr) {
+            $(
+                ($y, $d) => {
+                    paste! {
+                        [<aoc_ $y>]::[<day_ $d>]::Solver.solve(
+                            $args.file_name.as_deref(),
+                            $args.refetch
+                        )
+                    }
+                }
+            ),*
+            _ => anyhow::bail!("solver not found"),
+        }
+    }};
 }
 
 fn main() -> Result<()> {
@@ -34,9 +53,8 @@ fn main() -> Result<()> {
         .paint(format!("Advent of Code {year}, Day {day}"));
     println!("{banner}");
 
-    match (year, day) {
-        (2015, 01) => aoc_2015::day_01::Solver.solve(args.file_name.as_deref(), args.refetch),
-        (2015, 02) => aoc_2015::day_02::Solver.solve(args.file_name.as_deref(), args.refetch),
-        _ => bail!("solver not found"),
+    solve! {args, year, day;
+        (2015, 01),
+        (2015, 02)
     }
 }

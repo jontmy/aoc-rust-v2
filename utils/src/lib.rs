@@ -1,4 +1,4 @@
-use anyhow::{Context, Result, bail};
+use anyhow::{Context, Result};
 use dotenv;
 use spinners::{Spinner, Spinners};
 use std::{
@@ -58,7 +58,7 @@ pub trait Solve<const YEAR: u32, const DAY: u32> {
             let content = fs::read_to_string(path)?;
             Ok(content.trim().to_owned())
         } else {
-            bail!("input file does not exist: {}", path.display())
+            anyhow::bail!("input file does not exist: {}", path.display())
         }
     }
 
@@ -82,7 +82,7 @@ pub trait Solve<const YEAR: u32, const DAY: u32> {
         if input_text
             .starts_with("Please don't repeatedly request this endpoint before it unlocks!")
         {
-            bail!("Please wait until the puzzle unlocks before fetching the input.");
+            anyhow::bail!("Please wait until the puzzle unlocks before fetching the input.");
         }
 
         fs::write(&path, &input_text)?;
