@@ -1,11 +1,11 @@
+use anyhow::{Context, Result, bail};
+use dotenv;
+use spinners::{Spinner, Spinners};
 use std::{
     fmt::Display,
     fs,
     path::{Path, PathBuf},
 };
-
-use anyhow::{Context, Result, bail};
-use dotenv;
 
 pub trait Solve<const YEAR: u32, const DAY: u32> {
     type Part1: Display;
@@ -13,6 +13,31 @@ pub trait Solve<const YEAR: u32, const DAY: u32> {
 
     fn solve_part_1(&self, input: &str) -> Result<Self::Part1>;
     fn solve_part_2(&self, input: &str) -> Result<Self::Part2>;
+
+    fn solve(&self, file_name: Option<&str>, refetch: bool) -> Result<()> {
+        let mut spinner = Spinner::new(Spinners::Dots, "Fetching input...".to_owned());
+        let input = self.fetch_input(file_name, refetch)?;
+        spinner.stop();
+
+        let checkmark = ansi_term::Colour::Green.paint("✔");
+        let cross = ansi_term::Colour::Red.paint("✘");
+
+        let mut spinner = Spinner::new(Spinners::Dots, "Solving part 1...".to_owned());
+        let part_1 = match self.solve_part_1(&input) {
+            Ok(v) => format!("{checkmark} Part 1: {v}"),
+            Err(e) => format!("{cross} Part 1: {e}"),
+        };
+        spinner.stop_with_message(part_1);
+
+        let mut spinner = Spinner::new(Spinners::Dots, "Solving part 2...".to_owned());
+        let part_2 = match self.solve_part_2(&input) {
+            Ok(v) => format!("{checkmark} Part 2: {v}"),
+            Err(e) => format!("{cross} Part 2: {e}"),
+        };
+        spinner.stop_with_message(part_2);
+
+        Ok(())
+    }
 
     fn fetch_input(&self, file_name: Option<&str>, refetch: bool) -> Result<String> {
         let file_name = file_name.unwrap_or("input");
