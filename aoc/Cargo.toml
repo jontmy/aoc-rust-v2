@@ -1,0 +1,13 @@
+[package]
+name = "aoc"
+version = "1.0.0"
+edition = "2024"
+
+[dependencies]
+ansi_term = "0.12.1"
+anyhow = "1.0.100"
+aoc_2015 = { path = "../aoc_2015" }
+chrono = "0.4.42"
+clap = { version = "4.5.48", features = ["derive"] }
+spinners = "4.1.1"
+utils = { version = "1.0.0", path = "../utils" }
