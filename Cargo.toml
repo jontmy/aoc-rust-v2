@@ -1,5 +1,5 @@
 [workspace]
 resolver = "3"
-members = ["aoc", "aoc_2015", "utils"]
+members = ["aoc_2015", "aoc_cli", "utils"]
 
 [workspace.dependencies]
