@@ -13,7 +13,7 @@ struct Args {
     year: Option<u32>,
     #[arg(short = 'r', long = "refetch")]
     refetch: bool,
-    #[arg(short = 'f', long = "file")]
+    #[arg(short = 'i', long = "input")]
     file_name: Option<String>,
 }
 
