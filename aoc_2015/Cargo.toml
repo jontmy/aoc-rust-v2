@@ -6,4 +6,5 @@ edition = "2024"
 [dependencies]
 anyhow = "1.0.100"
 itertools = "0.14.0"
+md5 = "0.8.0"
 utils = { path = "../utils" }
