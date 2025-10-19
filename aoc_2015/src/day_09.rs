@@ -33,7 +33,9 @@ impl Solve<2015, 9> for Solver {
 
         let routes = locations.into_iter().permutations(num_locations);
 
-        let route_distances = routes
+        
+
+        routes
             .map(|sequence| {
                 sequence
                     .into_iter()
@@ -41,14 +43,12 @@ impl Solve<2015, 9> for Solver {
                     .map(|(src, dst)| distances[&(src.to_owned(), dst.to_owned())])
                     .sum::<u32>()
             })
-            .collect();
-
-        route_distances
+            .collect()
     }
 
     fn solve_part_1(&self, route_distances: &Self::Input) -> Result<Self::Part1> {
         route_distances
-            .into_iter()
+            .iter()
             .min()
             .cloned()
             .ok_or_else(|| anyhow!("no result"))
@@ -56,7 +56,7 @@ impl Solve<2015, 9> for Solver {
 
     fn solve_part_2(&self, route_distances: &Self::Input) -> Result<Self::Part2> {
         route_distances
-            .into_iter()
+            .iter()
             .max()
             .cloned()
             .ok_or_else(|| anyhow!("no result"))

@@ -35,6 +35,7 @@ macro_rules! solve {
     }};
 }
 
+#[allow(clippy::zero_prefixed_literal)]
 fn main() -> Result<()> {
     let args = Args::parse();
     let now = Utc::now();

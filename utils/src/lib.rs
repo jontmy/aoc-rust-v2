@@ -62,10 +62,6 @@ pub trait Solve<const YEAR: u32, const DAY: u32> {
 pub struct RawInput(String);
 
 impl RawInput {
-    pub fn from_str(s: &str) -> Self {
-        Self(s.to_owned())
-    }
-
     pub fn try_from_url(url: &str) -> Result<Self> {
         dotenv::dotenv().ok();
         let session_token = dotenv::var("SESSION_TOKEN")

@@ -24,7 +24,7 @@ impl Solve<2015, 10> for Solver {
 
             while idx < curr.len() {
                 let val = curr[idx];
-                let count = curr[idx..].into_iter().take_while(|&&v| v == val).count();
+                let count = curr[idx..].iter().take_while(|&&v| v == val).count();
                 next.push(count);
                 next.push(val);
                 idx += count;
@@ -42,7 +42,7 @@ impl Solve<2015, 10> for Solver {
 
             while idx < curr.len() {
                 let val = curr[idx];
-                let count = curr[idx..].into_iter().take_while(|&&v| v == val).count();
+                let count = curr[idx..].iter().take_while(|&&v| v == val).count();
                 next.push(count);
                 next.push(val);
                 idx += count;

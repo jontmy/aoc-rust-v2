@@ -22,20 +22,20 @@ impl Solve<2015, 7> for Solver {
     }
 
     fn solve_part_1(&self, input: &Self::Input) -> Result<Self::Part1> {
-        let mut state = input.clone();
-        Ok(input.get("a").unwrap().borrow().evaluate(&mut state))
+        let state = input.clone();
+        Ok(input.get("a").unwrap().borrow().evaluate(&state))
     }
 
     fn solve_part_2(&self, input: &Self::Input) -> Result<Self::Part2> {
-        let mut state = input.clone();
-        let a = input.get("a").unwrap().borrow().evaluate(&mut state);
+        let state = input.clone();
+        let a = input.get("a").unwrap().borrow().evaluate(&state);
 
         let mut state = input.clone();
         state.insert(
             "b".to_owned(),
             RefCell::new(Operation::Set(Operand::Constant(a))),
         );
-        Ok(input.get("a").unwrap().borrow().evaluate(&mut state))
+        Ok(input.get("a").unwrap().borrow().evaluate(&state))
     }
 }
 
