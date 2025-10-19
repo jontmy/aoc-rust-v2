@@ -44,7 +44,7 @@ fn main() -> Result<()> {
         .year
         .unwrap_or(now.year().try_into().expect("year should be u32"));
 
-    let is_aoc_ongoing = month == 12 && day >= 1 && day <= 25;
+    let is_aoc_ongoing = month == 12 && (1..=25).contains(&day);
     if !is_aoc_ongoing && (args.day.is_none() || args.year.is_none()) {
         bail!("Advent of Code hasn't started! Please specify the year (-y) and day (-d).");
     }

@@ -43,7 +43,7 @@ impl Solve<2015, 3> for Solver {
         let (mut x2, mut y2) = (0, 0);
         visited.insert((0, 0));
 
-        for ((dx1, dy1), (dx2, dy2)) in input.into_iter().tuples::<(_, _)>() {
+        for ((dx1, dy1), (dx2, dy2)) in input.iter().tuples::<(_, _)>() {
             x1 += dx1;
             y1 += dy1;
             x2 += dx2;

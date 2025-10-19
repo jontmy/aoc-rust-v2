@@ -2,7 +2,6 @@ use spinners::{Spinner, Spinners};
 use std::{fmt::Display, path::PathBuf};
 
 use anyhow::{Context, Result, bail};
-use dotenv;
 use std::{fs, path::Path};
 
 pub trait Solve<const YEAR: u32, const DAY: u32> {
@@ -104,7 +103,7 @@ impl RawInput {
     pub fn write_to_file(&self, path: &Path) -> Result<()> {
         if let Some(input_dir) = &path.parent() {
             fs::create_dir_all(input_dir)?;
-            fs::write(&path, &self.0)?;
+            fs::write(path, &self.0)?;
             Ok(())
         } else {
             bail!("parent dir of path does not exist")

@@ -20,12 +20,12 @@ impl Solve<2015, 1> for Solver {
     }
 
     fn solve_part_1(&self, input: &Self::Input) -> Result<Self::Part1> {
-        Ok(input.into_iter().sum())
+        Ok(input.iter().sum())
     }
 
     fn solve_part_2(&self, input: &Self::Input) -> Result<Self::Part2> {
         let mut floor = 0;
-        for (idx, val) in input.into_iter().enumerate() {
+        for (idx, val) in input.iter().enumerate() {
             floor += val;
             if floor < 0 {
                 return Ok(idx + 1);

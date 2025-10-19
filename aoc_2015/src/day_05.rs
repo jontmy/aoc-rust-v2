@@ -24,7 +24,7 @@ impl Solve<2015, 5> for Solver {
 
 impl Solver {
     fn is_nice_part_1(s: &&str) -> bool {
-        for substr in vec!["ab", "cd", "pq", "xy"] {
+        for substr in ["ab", "cd", "pq", "xy"] {
             if s.contains(substr) {
                 return false;
             }

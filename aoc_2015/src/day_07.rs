@@ -110,7 +110,7 @@ pub enum Operand {
 impl Operand {
     fn from_str(s: &str) -> Self {
         s.parse()
-            .map(|v| Self::Constant(v))
+            .map(Self::Constant)
             .unwrap_or_else(|_| Self::Register(s.to_owned()))
     }
 
@@ -118,7 +118,7 @@ impl Operand {
         match self {
             Self::Constant(constant) => *constant,
             Self::Register(op) => {
-                let val = state[op].borrow().evaluate(&state);
+                let val = state[op].borrow().evaluate(state);
                 state[op].replace(Operation::Set(Operand::Constant(val)));
                 val
             }
