@@ -33,8 +33,6 @@ impl Solve<2015, 9> for Solver {
 
         let routes = locations.into_iter().permutations(num_locations);
 
-        
-
         routes
             .map(|sequence| {
                 sequence
