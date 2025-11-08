@@ -1,5 +1,5 @@
 use spinners::{Spinner, Spinners};
-use std::{fmt::Display, path::PathBuf};
+use std::{fmt::Display, path::PathBuf, time::Instant};
 
 use anyhow::{Context, Result, bail};
 use std::{fs, path::Path};
@@ -23,15 +23,23 @@ pub trait Solve<const YEAR: u32, const DAY: u32> {
         let cross = ansi_term::Colour::Red.paint("✘");
 
         let mut spinner = Spinner::new(Spinners::Dots, "Solving part 1...".to_owned());
+        let now = Instant::now();
         let part_1 = match self.solve_part_1(&parsed_input) {
-            Ok(v) => format!("{checkmark} Part 1: {v}"),
+            Ok(v) => {
+                let elapsed = now.elapsed();
+                format!("{checkmark} Part 1: {v} ({elapsed:.2?})")
+            }
             Err(e) => format!("{cross} Part 1: {e}"),
         };
         spinner.stop_with_message(part_1);
 
         let mut spinner = Spinner::new(Spinners::Dots, "Solving part 2...".to_owned());
+        let now = Instant::now();
         let part_2 = match self.solve_part_2(&parsed_input) {
-            Ok(v) => format!("{checkmark} Part 2: {v}"),
+            Ok(v) => {
+                let elapsed = now.elapsed();
+                format!("{checkmark} Part 2: {v} ({elapsed:.2?})")
+            }
             Err(e) => format!("{cross} Part 2: {e}"),
         };
         spinner.stop_with_message(part_2);
