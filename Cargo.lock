@@ -113,12 +113,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "aoc_2025"
+version = "1.0.0"
+dependencies = [
+ "anyhow",
+ "itertools",
+ "json",
+ "md5",
+ "regex",
+ "utils",
+]
+
+[[package]]
 name = "aoc_cli"
 version = "1.0.0"
 dependencies = [
  "ansi_term",
  "anyhow",
  "aoc_2015",
+ "aoc_2025",
  "chrono",
  "clap",
  "paste",
